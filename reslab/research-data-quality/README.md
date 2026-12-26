@@ -88,3 +88,24 @@ such as original submission XML, OData and Briefcase exports.
 It reports disagreement rather than silently selecting one value.
 
 XML extraction and live ODK integration remain separate work packages.
+
+## Cross-source GPS evidence reconciliation
+
+B2-R3 introduces ODK OData and Briefcase evidence adapters.
+
+It compares GPS coordinates and accuracy across independently
+identified source observations.
+
+The engine detects:
+- Accuracy information loss.
+- Coordinate mismatches.
+- Accuracy conflicts.
+- Missing sources.
+- Unresolved source identity.
+- OData accuracy-array alignment errors.
+
+Zero accuracy remains valid.
+
+Evidence from different submissions, revisions, field paths or
+repeat observations is never reconciled as though it were the
+same observation.

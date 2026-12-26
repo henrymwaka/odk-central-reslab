@@ -22,7 +22,14 @@ function parseOdkGeoSequence(input, geometryType) {
 
   const segments = input.split(';');
 
-  if (segments.some(segment => segment.trim() === '')) {
+  // ODK Briefcase geotrace and geoshape exports can
+  // include one terminal semicolon. Preserve all actual
+  // observations while rejecting interior empty segments.
+  if (segments.at(-1)?.trim() === '')
+    segments.pop();
+
+  if (segments.length === 0 ||
+      segments.some(segment => segment.trim() === '')) {
     return {
       valid: false,
       geometry_type: geometryType,

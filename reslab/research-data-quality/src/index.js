@@ -17,3 +17,13 @@ module.exports = {
   ...require('./odk-geo-sequence'),
   ...require('./odk-geopoint')
 };
+
+Object.assign(module.exports, require('./odk-odata-evidence'));
+
+Object.assign(module.exports, require('./odk-briefcase-evidence'));
+
+Object.assign(module.exports, require('./gps-coordinate-reconciliation'));
+
+Object.assign(module.exports, require('./gps-cross-source-reconciliation'));
+
+Object.assign(module.exports, require('./gps-reconciliation-report'));
