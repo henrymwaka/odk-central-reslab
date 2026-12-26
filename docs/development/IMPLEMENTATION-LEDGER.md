@@ -20,3 +20,5 @@ Never mark planned work as implemented.
 | ODK-03-B1-R1 | ODK GeoJSON adapter, geometry validation and GIS quality export | reslab/research-data-quality/ | Pending | 65/65 regression tests passed |
 
 | ODK-03-B2-R1 | Original GPS evidence parser and reconciliation engine | reslab/research-data-quality/ | Pending | 99/99 regression tests passed |
+
+| ODK-03-B2-R2 | Original ODK XML extraction, schema mapping, repeat identity and instance verification | reslab/research-data-quality/ | Pending | 115/115 tests; 3/3 eligible real submissions verified |

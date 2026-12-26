@@ -25,3 +25,5 @@ credentials are available.
 | ODK-03-B1-R1 | 4bef9fed1362cc1f4471596fae2567dd27ea34f6 | henrymwaka | ODK GeoJSON quality adapter | Signed; 65/65 tests passed |
 
 | ODK-03-B2-R1 | 085d627fcdbef88069ae026ab5d9f8169b4908c1 | henrymwaka | Original GPS evidence engine | Signed; 99/99 tests passed |
+
+| ODK-03-B2-R2 | 16c70777f5bf5658982b952fe01ab279decaeabd | henrymwaka | Original ODK XML evidence extraction | Signed; 115 tests and 3 real submissions passed |

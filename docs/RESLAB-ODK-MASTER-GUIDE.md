@@ -408,3 +408,45 @@ No upstream backend source, database migration or production
 submission was modified.
 
 Production admission remains HOLD.
+
+## 22. RESLAB-ODK-03-B2-R2 XML evidence extraction
+
+B2-R2 implements original ODK submission XML extraction
+using the independently maintained ResLab package.
+
+XML parser: htmlparser2.
+
+Capabilities:
+- Read-only extraction of original submission XML.
+- Namespace-aware XML field resolution.
+- Form-definition and schema-specific field mapping.
+- Structural group support.
+- Nested repeat-group observation identity.
+- Four-component geopoint recovery.
+- Zero accuracy preservation.
+- XML SHA256 fingerprinting.
+- Database/XML instanceID comparison.
+- Exact submission definition provenance.
+
+Real ODK verification:
+- Four definitions accounted for.
+- Three eligible submissions extracted.
+- Three successful XML instanceID comparisons.
+- Three geopoint observations successfully recovered.
+- One draft/deleted definition explicitly excluded.
+- Zero extraction failures.
+
+The original XML remains unchanged.
+Raw XML is not written to diagnostic logs or receipts.
+
+The verified source hashes are recorded in:
+reslab-deployment/DIAGNOSTICS/ODK03-B2-R2/RECEIPT.txt
+
+Historical revision and nested repeat coverage is additionally
+qualified using synthetic fixtures.
+
+No ODK backend source, database schema or production record
+was modified.
+
+Production integration remains pending.
+Production admission remains HOLD.

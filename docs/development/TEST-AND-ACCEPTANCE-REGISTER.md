@@ -112,3 +112,19 @@ remains a separate integration requirement.
 - Full regression suite: 99 PASS, 0 FAIL, 0 SKIP.
 
 XML extraction and database revision integration are pending B2-R2.
+
+## ODK-03-B2-R2 final acceptance
+
+- XML parser installation and lockfile: PASS.
+- Structural group extraction: PASS.
+- Namespace-prefixed field extraction: PASS.
+- Nested repeat extraction: PASS.
+- Repeat identity preservation: PASS.
+- Source XML SHA256: PASS.
+- Submission definition identity: PASS.
+- XML/database instanceID comparison: PASS.
+- Missing and malformed XML tests: PASS.
+- Complete regression suite: 115 PASS, 0 FAIL, 0 SKIP.
+- Real eligible submissions: 3/3 PASS.
+- Draft/deleted definition: 1 explicitly excluded.
+- Database mutations: NONE.
