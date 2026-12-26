@@ -1,0 +1,41 @@
+# ResLab ODK Test and Acceptance Register
+
+## ODK-02 baseline
+
+| Test | Result | Evidence |
+|---|---|---|
+| PostgreSQL 18.7 connectivity | PASS | Operator terminal receipt |
+| Frontend HTTP | PASS | Core acceptance |
+| Backend authentication enforcement | PASS | HTTP 401 unauthenticated |
+| Redis main | PASS | PONG, port 6379 |
+| Redis cache | PASS | PONG, port 6380 |
+| Enketo HTTP | PASS | HTTP 200 |
+| Public HTTPS | PASS | HTTP 200 |
+| ODK-X regression | PASS | HTTP 200 |
+| Administrator promotion | PASS | Database role verification |
+| XLSForm rendering | PASS | Browser evidence |
+| Enketo submission | PASS | Central submission |
+| Android online submission | PASS | Central submission |
+| Android offline synchronization | PASS | Central submission |
+| CSV export | PASS | Three-record export inspected |
+
+## Known baseline data-quality findings
+
+- Three test records exported.
+- One record contains two reversed test values.
+- Record identifier conventions differ.
+- One GPS reading has approximately 131 m accuracy.
+- Scientific measurement context is incomplete.
+
+These are findings, not reasons to rewrite historical submissions.
+
+## ODK-03 acceptance
+
+All ODK-03 tests must be added with:
+- Test identifier.
+- Requirement.
+- Test method.
+- Expected result.
+- Actual result.
+- Evidence reference.
+- Status.

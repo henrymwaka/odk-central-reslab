@@ -1,0 +1,19 @@
+# ResLab ODK Commit Register
+
+Maintainer: Henry Mwaka
+GitHub: henrymwaka
+Author email: shaykins@gmail.com
+
+## Initial source hardening
+
+| Commit | Author | Description | Status |
+|---|---|---|---|
+| 735d602ca41514947515a3299916f1cdfd63256c | henrymwaka | Docker build-context security exclusions | Signed locally |
+
+## Documentation baseline
+
+The initial Master Guide and ODK-03 roadmap are introduced
+in the documentation commit immediately following this entry.
+
+All commits must be attributable and signed where signing
+credentials are available.

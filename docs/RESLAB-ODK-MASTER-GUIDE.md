@@ -1,0 +1,283 @@
+# ResLab ODK Master Engineering Guide
+
+**Project:** ResLab ODK
+**Maintainer:** Henry Mwaka
+**GitHub identity:** henrymwaka
+**Author email:** shaykins@gmail.com
+**Upstream:** https://github.com/getodk/central
+**ResLab repository:** https://github.com/henrymwaka/odk-central-reslab
+**Production hostname:** https://odk.reslab.dev
+**Current source baseline:** ODK Central v2026.4.1
+**Baseline commit:** c0c6a0b3670f9f9a104649fcaaa1e97e540e8766
+**Guide status:** Initial controlled revision
+**Last updated:** 2026-12-26
+
+## 1. Purpose and ownership
+
+ResLab ODK is the ResLab-maintained distribution and extension
+programme based on the official ODK Central project.
+
+The upstream project remains attributable to its original
+contributors and maintainers. ResLab modifications, original
+features, documentation and releases must identify their actual
+authors and retain all applicable upstream notices and licences.
+
+The project is maintained by Henry Mwaka under the GitHub
+identity henrymwaka.
+
+## 2. Repository strategy
+
+Official upstream:
+https://github.com/getodk/central
+
+Public ResLab fork:
+https://github.com/henrymwaka/odk-central-reslab
+
+Git remotes:
+- origin: ResLab public fork
+- upstream: official ODK repository
+
+Maintenance branch:
+reslab/2026.4.x
+
+Feature branches:
+feature/odk03-*
+
+The upstream master and next branches must remain distinguishable
+from ResLab maintenance and feature branches.
+
+Upstream changes are fetched, reviewed, integrated and qualified.
+They must never be blindly merged into the deployed release.
+
+## 3. Licensing and attribution
+
+Preserve upstream copyright notices, licence files and notices.
+
+ResLab original modifications must carry accurate author and
+contribution attribution.
+
+Do not claim authorship of upstream functionality.
+
+Confirm applicable licensing and notice obligations before
+redistributing modified builds.
+
+## 4. Deployment architecture
+
+Host: mail.reslab.dev
+
+Project:
+ /home/shaykins/Projects/odk-central
+
+Public endpoint:
+ https://odk.reslab.dev
+
+Local application origin:
+ http://127.0.0.1:8030
+
+TLS termination:
+ Cloudflare
+
+Tunnel:
+ reslab-tunnel
+
+Docker Compose project:
+ odk-central
+
+Dedicated Docker network:
+ odk-central_default
+
+Approved network allocation:
+ 10.203.40.0/24
+
+Database:
+ Dedicated PostgreSQL 18.7
+
+Existing ODK-X:
+ odkx.reslab.dev, independently routed.
+
+Deployment secrets and runtime configuration are not public
+source artefacts.
+
+## 5. Verified implementation baseline
+
+The following milestones have been demonstrated through
+operator-provided terminal output and application evidence.
+
+### RESLAB-ODK-01 and RESLAB-ODK-02
+
+- Official ODK Central v2026.4.1 source pinned.
+- Backend source pinned.
+- Deployment configuration and container images prepared.
+- Local application services started.
+- PostgreSQL 18.7 operational.
+- Frontend and backend responding.
+- Redis main operational on port 6379.
+- Redis cache operational on port 6380.
+- Enketo operational.
+- Cloudflare ingress added and activated.
+- Public HTTPS access operational.
+- Administrator account created and promoted.
+- Project created: ResLab Field Data Collection Pilot.
+- XLSForm uploaded and rendered.
+- Enketo web submission received.
+- Android App User configured.
+- Android online submission received.
+- Android offline submission synchronized.
+- Three submissions exported to CSV.
+
+The three test submissions are retained as baseline acceptance
+evidence. They are not production research data.
+
+### Data-quality observations
+
+The baseline CSV contains three records and 35 columns.
+
+Observed issues:
+- One test record has mismatched test values in two fields.
+- Record identifiers are not standardized.
+- One GPS reading has approximately 131 metres accuracy.
+- Scientific measurement context needs stronger definition.
+
+These observations motivate ODK-03. Historical submissions
+must remain unchanged.
+
+## 6. Milestone register
+
+| Milestone | Description | Status |
+|---|---|---|
+| ODK-01 | Source acquisition and release pinning | Completed |
+| ODK-02 | Deployment and local activation | Completed |
+| ODK-02 | Public HTTPS and administrator onboarding | Completed |
+| ODK-02 | Web and Android collection | Demonstrated |
+| ODK-02 | Offline synchronization | Passed |
+| ODK-03 | Research data quality and field intelligence | Initiated |
+
+Production admission remains HOLD.
+
+## 7. Implementation ledger
+
+Every change must record:
+- Work package identifier.
+- Problem and intended outcome.
+- Files added, changed or removed.
+- Upstream impact.
+- ResLab-specific impact.
+- Author and commit.
+- Tests executed.
+- Evidence location.
+- Deployment status.
+- Remaining limitations.
+
+## 8. Commit register
+
+See development/COMMIT-REGISTER.md.
+
+Commits must use accurate author identity and signed commits.
+Never rewrite published history without documented approval.
+
+## 9. Testing and acceptance
+
+See development/TEST-AND-ACCEPTANCE-REGISTER.md.
+
+Distinguish:
+- IMPLEMENTED
+- TESTED
+- QUALIFIED
+- DEPLOYED
+- PRODUCTION APPROVED
+
+A successful browser response is not equivalent to complete
+production qualification.
+
+## 10. RESLAB-ODK-03 scope
+
+See development/RESLAB-ODK-03-ROADMAP.md.
+
+Initial priorities:
+- Research data dictionary.
+- Standardized record identifiers.
+- Configurable GPS quality validation.
+- Scientific measurement metadata.
+- Submission integrity and duplicate detection.
+- Data-quality reports and structured exports.
+- Integration contracts.
+
+## 11. Upstream synchronization
+
+Maintain the upstream remote.
+
+For each upstream release:
+1. Fetch official refs and tags.
+2. Review release notes and source changes.
+3. Compare upstream with the ResLab maintenance branch.
+4. Identify conflicts and affected customizations.
+5. Integrate on a dedicated upgrade branch.
+6. Run regression and security tests.
+7. Document the decision and evidence.
+8. Release only after qualification.
+
+## 12. Security and data governance
+
+Never publish:
+- .env files or passwords.
+- Private keys or DKIM secrets.
+- Cloudflare tunnel credentials.
+- Production database dumps.
+- Private submission data.
+- User authentication hashes.
+
+Use synthetic data for public acceptance fixtures.
+
+Review all new files before committing and pushing.
+
+## 13. Release and deployment controls
+
+Every deployment must identify:
+- Source commit.
+- Release tag.
+- Image identities.
+- Configuration manifest.
+- Database migration state.
+- Test results.
+- Backup reference.
+- Rollback procedure.
+- Operator authorization.
+
+No production deployment is authorized merely because a
+feature branch or automated test passes.
+
+## 14. Integration boundaries
+
+ODK Central owns collection, forms, users, projects and
+submission management.
+
+ResLab Field Intelligence owns higher-level research
+analytics, scientific validation, geospatial interpretation
+and AI-assisted reporting.
+
+USIS and NARO-LIMS integrations must use documented,
+versioned interfaces.
+
+Do not turn the upstream ODK application into a collection
+of unrelated independent applications.
+
+## 15. Outstanding qualification
+
+- Backup automation and restoration.
+- SMTP delivery.
+- Security review.
+- Sustained-load testing.
+- Data-quality feature implementation.
+- Upstream synchronization procedure.
+- Master Programme Register reconciliation.
+- Production admission.
+
+## 16. Change history
+
+### 2026-12-26 - Initial guide
+
+Established the ResLab public fork strategy, deployment
+baseline, acceptance history, ODK-03 scope and engineering
+accountability requirements.
+
+Update this guide with every accepted milestone.

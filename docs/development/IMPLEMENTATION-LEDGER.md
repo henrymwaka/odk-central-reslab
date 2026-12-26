@@ -1,0 +1,14 @@
+# ResLab ODK Implementation Ledger
+
+| Work package | Change | Files | Commit | Status |
+|---|---|---|---|---|
+| ODK-02 build hardening | Docker context exclusions | .dockerignore | Recorded in commit register | Implemented |
+| ODK-03-A | Data dictionary | Pending | Pending | Planned |
+| ODK-03-B | GPS quality validation | Pending | Pending | Planned |
+| ODK-03-C | Scientific measurement metadata | Pending | Pending | Planned |
+| ODK-03-D | Submission integrity | Pending | Pending | Planned |
+| ODK-03-E | Quality reporting and exports | Pending | Pending | Planned |
+| ODK-03-F | Integration contracts | Pending | Pending | Planned |
+
+Update this ledger as implementation occurs.
+Never mark planned work as implemented.
