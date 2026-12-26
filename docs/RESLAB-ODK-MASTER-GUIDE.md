@@ -328,3 +328,46 @@ Status: LOCALLY QUALIFIED.
 ODK Central backend integration: NOT YET IMPLEMENTED.
 Production deployment: NOT PERFORMED.
 Production admission: HOLD.
+
+## 20. RESLAB-ODK-03-B1-R1 GeoJSON adapter
+
+Implemented the independent ODK GeoJSON quality adapter in:
+
+`reslab/research-data-quality/src/geojson.js`
+
+Supporting geometry validation:
+
+`reslab/research-data-quality/src/geojson-validation.js`
+
+Capabilities:
+- ODK-style FeatureCollection inspection.
+- Seven standard GeoJSON geometry types.
+- Coordinate range and dimensional validation.
+- Polygon ring closure checks.
+- Recursive GeometryCollection validation.
+- Submission identity and field-path reporting.
+- Duplicate submission identifier detection.
+- Separate GPS accuracy evidence classification.
+- GIS-ready quality-annotated exports.
+
+Synthetic acceptance:
+- Four features processed.
+- Four features passed.
+- Three features without supplied accuracy.
+- Zero failed features.
+
+The synthetic fixture includes an explicit accuracy_m property.
+This is not claimed to be a property emitted by the standard
+ODK Central GeoJSON endpoint.
+
+The inspected upstream extraction functions convert ODK
+geopoint, geotrace and geoshape values into GeoJSON.
+The inspected standard extraction path does not preserve
+the original GPS accuracy as an explicit GeoJSON property.
+
+B1 regression suite: 65 passed, zero failed, zero skipped.
+
+The adapter does not modify upstream extraction SQL,
+backend source, submission records or production databases.
+
+Production integration remains pending.

@@ -73,3 +73,23 @@ Executed test results are recorded in the implementation receipt.
 - Example dictionary: PASS.
 
 Production integration remains pending.
+
+## ODK-03-B1-R1 final acceptance
+
+- ODK FeatureCollection parsing: PASS.
+- Seven geometry type dispatch: PASS.
+- Coordinate ordering and range checks: PASS.
+- Non-finite coordinate rejection: PASS.
+- Polygon closure validation: PASS.
+- GeometryCollection recursion: PASS.
+- Submission identity and duplicate detection: PASS.
+- Field-path reporting: PASS.
+- Missing accuracy classification: PASS.
+- Explicit accuracy preservation: PASS.
+- Altitude separation: PASS.
+- GIS export coordinate preservation: PASS.
+- Invalid geometry blocking: PASS.
+- Full combined R1/R2/B1 tests: 65 PASS, 0 FAIL, 0 SKIP.
+
+Accuracy recovery from original ODK submission evidence
+remains a separate integration requirement.

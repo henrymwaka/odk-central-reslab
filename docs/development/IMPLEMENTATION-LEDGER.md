@@ -16,3 +16,5 @@ Never mark planned work as implemented.
 | ODK-03-A-R1 | Independent research data-quality package | reslab/research-data-quality/ | Pending commit | Implemented; local tests executed |
 
 | ODK-03-A-R2 | Executable schema, strict values, dictionary geopoints, allowed values, fingerprints and CSV protection | reslab/research-data-quality/ | Pending | 43/43 tests passed; reproducible installation checked |
+
+| ODK-03-B1-R1 | ODK GeoJSON adapter, geometry validation and GIS quality export | reslab/research-data-quality/ | Pending | 65/65 regression tests passed |
