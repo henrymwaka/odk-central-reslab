@@ -7,10 +7,9 @@ function mapRecord(record, dictionary) {
     dictionary_version: dictionary.version
   };
 
-  for (const variable of dictionary.variables) {
+  for (const variable of dictionary.variables)
     output[variable.variable_id] =
       record.values?.[variable.variable_id] ?? null;
-  }
 
   output.gps_latitude = record.gps?.latitude ?? null;
   output.gps_longitude = record.gps?.longitude ?? null;
@@ -19,23 +18,45 @@ function mapRecord(record, dictionary) {
   return output;
 }
 
-function toCsv(records, dictionary) {
-  const rows = records.map(record => mapRecord(record, dictionary));
-  if (rows.length === 0) return '';
+function csvCell(value, isText = false) {
+  if (value === null || value === undefined) return '';
 
+  let text = String(value);
+
+  if (isText && /^[\s]*[=+\-@]/.test(text))
+    text = `'${text}`;
+
+  if (/^[\t\r]/.test(text))
+    text = `'${text}`;
+
+  return /[",\r\n]/.test(text)
+    ? `"${text.replace(/"/g, '""')}"`
+    : text;
+}
+
+function toCsv(records, dictionary) {
+  if (records.length === 0) return '';
+
+  const rows = records.map(record => mapRecord(record, dictionary));
   const columns = Object.keys(rows[0]);
-  const quote = value => {
-    if (value === null || value === undefined) return '';
-    const text = String(value);
-    return /[",\r\n]/.test(text)
-      ? `"${text.replace(/"/g, '""')}"`
-      : text;
-  };
+
+  const types = Object.fromEntries(
+    dictionary.variables.map(v => [v.variable_id, v.data_type])
+  );
+
+  const textColumns = new Set([
+    'record_id', 'dictionary_id', 'dictionary_version',
+    ...Object.keys(types).filter(k =>
+      ['string', 'choice', 'date'].includes(types[k])
+    )
+  ]);
 
   return [
     columns.join(','),
-    ...rows.map(row => columns.map(c => quote(row[c])).join(','))
+    ...rows.map(row => columns.map(column =>
+      csvCell(row[column], textColumns.has(column))
+    ).join(','))
   ].join('\r\n') + '\r\n';
 }
 
-module.exports = { mapRecord, toCsv };
+module.exports = { mapRecord, toCsv, csvCell };

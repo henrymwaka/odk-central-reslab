@@ -3,6 +3,7 @@
   "$id": "https://reslab.dev/schemas/research-dictionary-1.0.0.json",
   "title": "ResLab Research Data Dictionary",
   "type": "object",
+  "additionalProperties": false,
   "required": ["dictionary_id", "version", "title", "variables"],
   "properties": {
     "dictionary_id": {
@@ -20,11 +21,9 @@
       "minItems": 1,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
-          "variable_id",
-          "label",
-          "definition",
-          "data_type"
+          "variable_id", "label", "definition", "data_type"
         ],
         "properties": {
           "variable_id": {
@@ -40,12 +39,18 @@
             ]
           },
           "unit": {"type": "string"},
-          "precision": {"type": "number", "minimum": 0},
+          "precision": {"type": "integer", "minimum": 0, "maximum": 12},
           "measurement_method": {"type": "string"},
           "instrument": {"type": "string"},
           "required": {"type": "boolean"},
+          "choices": {
+            "type": "array",
+            "items": {"type": "string"},
+            "uniqueItems": true
+          },
           "validation": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "minimum": {"type": "number"},
               "maximum": {"type": "number"},

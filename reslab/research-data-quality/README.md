@@ -37,3 +37,19 @@ reports describe findings separately from source records.
 
 The initial package is independent of ODK Central's database
 and backend submodule. Integration is a separately qualified stage.
+
+## R2 hardening
+
+R2 uses Ajv Draft 2020-12 to execute the published dictionary schema.
+
+Additional safeguards include:
+- Strict scientific value type checking.
+- Calendar-date validation.
+- Configurable GPS policy validation.
+- Immutable dictionary snapshots.
+- Canonical SHA256 dictionary fingerprints.
+- Provenance fingerprint requirements.
+- CSV formula-injection protection for text fields.
+- Separate warning and error counts.
+
+Validation never modifies original submitted values.

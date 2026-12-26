@@ -122,9 +122,12 @@ test('batch validation detects duplicate records', () => {
 });
 
 test('provenance records dictionary and source identity', () => {
+  const snapshot = api.createDictionarySnapshot(dictionary);
+
   const result = api.createProvenance({
     dictionaryId: dictionary.dictionary_id,
     dictionaryVersion: dictionary.version,
+    dictionaryFingerprint: snapshot.fingerprint,
     sourceSystem: 'ODK Central',
     sourceRecordId: 'RESLAB-2026-0001',
     collectedAt: '2026-12-26T08:00:00Z',
@@ -133,6 +136,7 @@ test('provenance records dictionary and source identity', () => {
 
   assert.equal(result.dictionary_version, '1.0.0');
   assert.equal(result.source_system, 'ODK Central');
+  assert.equal(result.dictionary_fingerprint, snapshot.fingerprint);
 });
 
 test('export mapping preserves documented columns', () => {

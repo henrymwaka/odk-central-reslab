@@ -11,5 +11,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "validate-example": "node src/cli.js examples/agricultural-soil-dictionary.json"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
   }
 }

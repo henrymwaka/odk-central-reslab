@@ -1,78 +1,70 @@
 'use strict';
 
+const fs = require('node:fs');
+const path = require('node:path');
+const Ajv2020 = require('ajv/dist/2020').default;
 const { validateVariableId } = require('./identifiers');
 const { validateUnit } = require('./units');
 
-const TYPES = new Set([
-  'string', 'integer', 'decimal',
-  'boolean', 'date', 'geopoint', 'choice'
-]);
+const schema = JSON.parse(fs.readFileSync(
+  path.join(__dirname, '../schema/dictionary.schema.json'),
+  'utf8'
+));
+
+const ajv = new Ajv2020({
+  allErrors: true,
+  strict: true
+});
+
+const validateSchema = ajv.compile(schema);
 
 function validateDictionary(dictionary) {
-  const errors = [];
-
   if (!dictionary || typeof dictionary !== 'object' ||
-      Array.isArray(dictionary))
+      Array.isArray(dictionary)) {
     return { valid: false, errors: ['DICTIONARY_NOT_OBJECT'] };
-
-  if (!/^[a-z][a-z0-9_-]{2,79}$/.test(dictionary.dictionary_id || ''))
-    errors.push('INVALID_DICTIONARY_ID');
-
-  if (!/^\d+\.\d+\.\d+$/.test(dictionary.version || ''))
-    errors.push('INVALID_DICTIONARY_VERSION');
-
-  if (typeof dictionary.title !== 'string' ||
-      dictionary.title.trim().length < 3)
-    errors.push('INVALID_DICTIONARY_TITLE');
-
-  if (!Array.isArray(dictionary.variables) ||
-      dictionary.variables.length === 0) {
-    errors.push('VARIABLES_REQUIRED');
-    return { valid: false, errors };
   }
 
-  const ids = [];
+  const errors = [];
 
-  for (const variable of dictionary.variables) {
+  if (!validateSchema(dictionary)) {
+    for (const error of validateSchema.errors || []) {
+      errors.push(
+        `${error.instancePath || '/'}:${error.keyword}:${error.message}`
+      );
+    }
+  }
+
+  const ids = new Set();
+
+  for (const variable of dictionary.variables || []) {
     if (!validateVariableId(variable.variable_id))
       errors.push(`INVALID_VARIABLE_ID:${variable.variable_id}`);
 
-    ids.push(variable.variable_id);
+    if (ids.has(variable.variable_id))
+      errors.push(`DUPLICATE_VARIABLE_ID:${variable.variable_id}`);
 
-    if (typeof variable.label !== 'string' || !variable.label.trim())
-      errors.push(`INVALID_LABEL:${variable.variable_id}`);
+    ids.add(variable.variable_id);
 
-    if (typeof variable.definition !== 'string' ||
-        variable.definition.trim().length < 5)
-      errors.push(`INVALID_DEFINITION:${variable.variable_id}`);
-
-    if (!TYPES.has(variable.data_type))
-      errors.push(`INVALID_DATA_TYPE:${variable.variable_id}`);
-
-    if (variable.unit &&
-        !validateUnit(variable.unit).valid)
+    if (variable.unit && !validateUnit(variable.unit).valid)
       errors.push(`UNKNOWN_UNIT:${variable.variable_id}:${variable.unit}`);
 
-    const rule = variable.validation || {};
+    const rules = variable.validation || {};
 
-    if (rule.minimum !== undefined &&
-        rule.maximum !== undefined &&
-        rule.minimum > rule.maximum)
+    if (rules.minimum !== undefined &&
+        rules.maximum !== undefined &&
+        rules.minimum > rules.maximum)
       errors.push(`INVALID_RANGE:${variable.variable_id}`);
 
-    if (variable.precision !== undefined &&
-        (!Number.isFinite(variable.precision) || variable.precision < 0))
-      errors.push(`INVALID_PRECISION:${variable.variable_id}`);
+    if (variable.data_type === 'choice' &&
+        (!Array.isArray(variable.choices) ||
+         variable.choices.length === 0))
+      errors.push(`CHOICES_REQUIRED:${variable.variable_id}`);
   }
 
-  const seen = new Set();
-
-  for (const id of ids) {
-    if (seen.has(id)) errors.push(`DUPLICATE_VARIABLE_ID:${id}`);
-    seen.add(id);
-  }
-
-  return { valid: errors.length === 0, errors };
+  return {
+    valid: errors.length === 0,
+    errors
+  };
 }
 
 function assertDictionary(dictionary) {
