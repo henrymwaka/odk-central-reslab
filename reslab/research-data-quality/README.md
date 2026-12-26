@@ -53,3 +53,20 @@ Additional safeguards include:
 - Separate warning and error counts.
 
 Validation never modifies original submitted values.
+
+## ODK GeoJSON integration
+
+`inspectFeatureCollection()` accepts ODK-style FeatureCollections.
+
+Supported geometry types:
+Point, MultiPoint, LineString, MultiLineString, Polygon,
+MultiPolygon and GeometryCollection.
+
+The adapter validates geometry structures, coordinate ranges,
+submission identity and field-path metadata.
+
+GPS accuracy is tracked separately from geometry coordinates.
+Missing accuracy is reported rather than inferred.
+
+`createGisExport()` creates a quality-annotated FeatureCollection
+while retaining original source geometry.

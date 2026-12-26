@@ -8,5 +8,7 @@ module.exports = {
   ...require('./geospatial'),
   ...require('./provenance'),
   ...require('./validation'),
-  ...require('./exports')
+  ...require('./exports'),
+  ...require('./geojson'),
+  ...require('./geojson-validation')
 };

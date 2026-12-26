@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "RESLAB-2026-0001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [32.5825, 0.3476]
+      },
+      "properties": {
+        "fieldpath": "/location"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RESLAB-2026-0002",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [32.5825, 0.3476],
+          [32.5830, 0.3480]
+        ]
+      },
+      "properties": {
+        "fieldpath": "/survey_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RESLAB-2026-0003",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [32.582, 0.347],
+          [32.584, 0.347],
+          [32.584, 0.349],
+          [32.582, 0.347]
+        ]]
+      },
+      "properties": {
+        "fieldpath": "/sampling_area"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RESLAB-2026-0004",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [32.585, 0.350, 1150]
+      },
+      "properties": {
+        "fieldpath": "/location_altitude",
+        "accuracy_m": 4.5
+      }
+    }
+  ]
+}
