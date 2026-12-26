@@ -1,3 +1,18 @@
 node_modules
 npm-debug.log
 test
+
+# BEGIN RESLAB SECURITY EXCLUSIONS
+.env
+.env.*
+**/.env
+**/.env.*
+reslab-secrets/
+reslab-deployment/
+reslab-compose
+docker-compose.reslab.yml
+files/mail/rsa.private
+files/mail/rsa.public
+files/local/customssl/
+files/dkim/
+# END RESLAB SECURITY EXCLUSIONS
