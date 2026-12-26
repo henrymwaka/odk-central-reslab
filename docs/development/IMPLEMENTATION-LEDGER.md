@@ -22,3 +22,5 @@ Never mark planned work as implemented.
 | ODK-03-B2-R1 | Original GPS evidence parser and reconciliation engine | reslab/research-data-quality/ | Pending | 99/99 regression tests passed |
 
 | ODK-03-B2-R2 | Original ODK XML extraction, schema mapping, repeat identity and instance verification | reslab/research-data-quality/ | Pending | 115/115 tests; 3/3 eligible real submissions verified |
+
+| ODK-03-B2-R3 | OData, Briefcase and cross-source GPS reconciliation | reslab/research-data-quality/ | Pending | 141/141 tests passed |

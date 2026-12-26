@@ -450,3 +450,53 @@ was modified.
 
 Production integration remains pending.
 Production admission remains HOLD.
+
+## 23. RESLAB-ODK-03-B2-R3 cross-source GPS reconciliation
+
+B2-R3 introduces independent ODK OData and Briefcase
+evidence adapters, coordinate comparison and cross-source
+GPS evidence reconciliation.
+
+Implementation:
+- odk-odata-evidence.js
+- odk-briefcase-evidence.js
+- gps-coordinate-reconciliation.js
+- gps-cross-source-reconciliation.js
+- gps-reconciliation-report.js
+
+Capabilities:
+- OData Point and sequence normalization.
+- Briefcase geopoint CSV column recovery.
+- Briefcase geotrace and geoshape accuracy recovery.
+- ODK terminal semicolon compatibility.
+- Coordinate and altitude comparison.
+- Accuracy conflict detection.
+- Export-loss classification.
+- Submission, revision, field and repeat identity checks.
+- Reproducible report fingerprints.
+- Zero accuracy preservation.
+
+Known upstream behaviour:
+ODK geotrace/geoshape OData conversion can transform
+zero accuracy into null through its truthiness fallback.
+ResLab detects this as ACCURACY_LOST when original
+evidence is available for comparison.
+
+Acceptance:
+141 regression tests passed.
+Zero failed.
+Zero skipped.
+Clean dependency installation verified.
+
+Evidence boundary:
+OData and Briefcase adapters qualified against upstream
+source contracts and synthetic fixtures.
+Real XML extraction previously verified against three
+eligible ODK submissions.
+Real OData and Briefcase exports have not yet been
+cross-reconciled against those same submissions.
+
+No upstream backend modifications.
+No database modifications.
+No production deployment.
+Production admission remains HOLD.

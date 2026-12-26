@@ -128,3 +128,21 @@ XML extraction and database revision integration are pending B2-R2.
 - Real eligible submissions: 3/3 PASS.
 - Draft/deleted definition: 1 explicitly excluded.
 - Database mutations: NONE.
+
+## ODK-03-B2-R3 acceptance
+
+- OData Point adapter: PASS.
+- OData sequence adapter: PASS.
+- Briefcase geopoint CSV adapter: PASS.
+- Briefcase geotrace and geoshape: PASS.
+- Terminal delimiter compatibility: PASS.
+- Interior empty-segment rejection: PASS.
+- Zero-accuracy export-loss detection: PASS.
+- Coordinate mismatch detection: PASS.
+- Accuracy conflict detection: PASS.
+- Cross-source identity enforcement: PASS.
+- Reproducible report fingerprints: PASS.
+- Full regression suite: 141 PASS, 0 FAIL, 0 SKIP.
+
+Live OData/Briefcase cross-source reconciliation remains
+a separate integration qualification.
