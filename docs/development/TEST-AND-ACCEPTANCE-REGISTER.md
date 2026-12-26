@@ -39,3 +39,23 @@ All ODK-03 tests must be added with:
 - Actual result.
 - Evidence reference.
 - Status.
+
+## ODK-03-A-R1 local acceptance
+
+- Dictionary validation.
+- Duplicate variable detection.
+- Variable identifier rules.
+- Record identifier rules.
+- Duplicate record detection.
+- Scientific measurement ranges.
+- Measurement precision.
+- Scientific unit lookup.
+- GPS coordinate validation.
+- GPS warning policy.
+- GPS rejection policy.
+- Required variable detection.
+- Batch validation.
+- Provenance generation.
+- CSV mapping.
+
+Executed test results are recorded in the implementation receipt.

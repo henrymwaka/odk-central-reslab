@@ -12,3 +12,5 @@
 
 Update this ledger as implementation occurs.
 Never mark planned work as implemented.
+
+| ODK-03-A-R1 | Independent research data-quality package | reslab/research-data-quality/ | Pending commit | Implemented; local tests executed |

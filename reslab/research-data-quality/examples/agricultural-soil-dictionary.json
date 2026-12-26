@@ -1,0 +1,52 @@
+{
+  "dictionary_id": "reslab_soil_field_v1",
+  "version": "1.0.0",
+  "title": "ResLab Agricultural Soil Field Dictionary",
+  "description": "Synthetic example dictionary for soil field research.",
+  "variables": [
+    {
+      "variable_id": "soil_ph",
+      "label": "Soil pH",
+      "definition": "Soil acidity measured using a documented soil pH protocol.",
+      "data_type": "decimal",
+      "unit": "pH",
+      "precision": 1,
+      "measurement_method": "Calibrated soil pH meter",
+      "instrument": "Specify instrument model in study protocol",
+      "required": true,
+      "validation": {"minimum": 0, "maximum": 14}
+    },
+    {
+      "variable_id": "soil_depth",
+      "label": "Sampling depth",
+      "definition": "Vertical depth from the soil surface to sample collection.",
+      "data_type": "decimal",
+      "unit": "cm",
+      "precision": 1,
+      "measurement_method": "Measured vertically from soil surface",
+      "required": true,
+      "validation": {"minimum": 0, "maximum": 300}
+    },
+    {
+      "variable_id": "soil_temperature",
+      "label": "Soil temperature",
+      "definition": "Temperature measured at the documented sampling depth.",
+      "data_type": "decimal",
+      "unit": "degrees_C",
+      "precision": 1,
+      "required": false,
+      "validation": {"minimum": -10, "maximum": 70}
+    },
+    {
+      "variable_id": "organic_carbon",
+      "label": "Soil organic carbon",
+      "definition": "Organic carbon concentration determined by a specified laboratory method.",
+      "data_type": "decimal",
+      "unit": "%",
+      "precision": 2,
+      "measurement_method": "Specify validated laboratory method",
+      "required": false,
+      "validation": {"minimum": 0, "maximum": 100}
+    }
+  ]
+}

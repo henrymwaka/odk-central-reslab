@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reslab.dev/schemas/research-dictionary-1.0.0.json",
+  "title": "ResLab Research Data Dictionary",
+  "type": "object",
+  "required": ["dictionary_id", "version", "title", "variables"],
+  "properties": {
+    "dictionary_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{2,79}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "title": {"type": "string", "minLength": 3},
+    "description": {"type": "string"},
+    "variables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "variable_id",
+          "label",
+          "definition",
+          "data_type"
+        ],
+        "properties": {
+          "variable_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "label": {"type": "string", "minLength": 1},
+          "definition": {"type": "string", "minLength": 5},
+          "data_type": {
+            "enum": [
+              "string", "integer", "decimal",
+              "boolean", "date", "geopoint", "choice"
+            ]
+          },
+          "unit": {"type": "string"},
+          "precision": {"type": "number", "minimum": 0},
+          "measurement_method": {"type": "string"},
+          "instrument": {"type": "string"},
+          "required": {"type": "boolean"},
+          "validation": {
+            "type": "object",
+            "properties": {
+              "minimum": {"type": "number"},
+              "maximum": {"type": "number"},
+              "allowed_values": {"type": "array"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

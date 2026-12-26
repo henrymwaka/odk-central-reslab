@@ -1,0 +1,15 @@
+{
+  "name": "@reslab/research-data-quality",
+  "version": "0.1.0",
+  "description": "Versioned research data dictionaries and configurable scientific data-quality validation.",
+  "license": "Apache-2.0",
+  "private": false,
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate-example": "node src/cli.js examples/agricultural-soil-dictionary.json"
+  }
+}

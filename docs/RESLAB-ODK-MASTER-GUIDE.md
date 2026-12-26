@@ -281,3 +281,28 @@ baseline, acceptance history, ODK-03 scope and engineering
 accountability requirements.
 
 Update this guide with every accepted milestone.
+
+## 17. RESLAB-ODK-03-A-R1 implementation
+
+Initial standalone research data-quality package:
+
+`reslab/research-data-quality/`
+
+The package includes:
+- Versioned dictionary JSON Schema.
+- Variable identifier validation.
+- Scientific unit registry.
+- Measurement range and precision checks.
+- Configurable GPS quality assessment.
+- Record and batch validation.
+- Provenance metadata.
+- CSV export mapping.
+- Synthetic agricultural soil dictionary.
+- Node built-in regression tests.
+
+The package is independent of ODK Central database migrations
+and does not modify historical submissions.
+
+Its initial runtime requirement is Node.js >=20.
+
+Backend integration remains pending separate qualification.
