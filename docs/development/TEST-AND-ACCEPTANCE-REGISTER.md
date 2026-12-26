@@ -59,3 +59,17 @@ All ODK-03 tests must be added with:
 - CSV mapping.
 
 Executed test results are recorded in the implementation receipt.
+
+### ODK-03-A-R2 final acceptance
+
+- Complete R1/R2 regression suite: 43 passed.
+- Failed tests: 0.
+- Skipped tests: 0.
+- Required dictionary geopoint: PASS.
+- Dictionary GPS warning policy: PASS.
+- Invalid coordinate rejection: PASS.
+- Allowed-values enforcement: PASS.
+- Reproducible npm installation: PASS.
+- Example dictionary: PASS.
+
+Production integration remains pending.

@@ -306,3 +306,25 @@ and does not modify historical submissions.
 Its initial runtime requirement is Node.js >=20.
 
 Backend integration remains pending separate qualification.
+
+## 19. RESLAB-ODK-03-A-R2 qualification
+
+R2 implements executable JSON Schema validation, strict
+scientific value types, dictionary-level geopoint validation,
+study-specific GPS quality policies, allowed-values
+enforcement, immutable dictionary snapshots, SHA256
+fingerprints, provenance integrity and spreadsheet-safe
+CSV text exports.
+
+Final regression suite:
+43 tests passed, zero failed, zero skipped.
+
+The synthetic agricultural soil dictionary passed validation.
+
+R2 is independently tested and reproducibly installable
+using its package lockfile.
+
+Status: LOCALLY QUALIFIED.
+ODK Central backend integration: NOT YET IMPLEMENTED.
+Production deployment: NOT PERFORMED.
+Production admission: HOLD.
