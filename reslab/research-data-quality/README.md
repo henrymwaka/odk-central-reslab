@@ -70,3 +70,21 @@ Missing accuracy is reported rather than inferred.
 
 `createGisExport()` creates a quality-annotated FeatureCollection
 while retaining original source geometry.
+
+## Original ODK GPS evidence
+
+B2-R1 introduces strict parsing of original ODK geopoint values:
+
+`latitude longitude altitude accuracy`
+
+The parser preserves zero accuracy and distinguishes missing,
+invalid and available accuracy.
+
+Repeatable geotrace and geoshape sequences preserve one accuracy
+entry per coordinate position, including null entries.
+
+The reconciliation engine accepts independently sourced evidence
+such as original submission XML, OData and Briefcase exports.
+It reports disagreement rather than silently selecting one value.
+
+XML extraction and live ODK integration remain separate work packages.

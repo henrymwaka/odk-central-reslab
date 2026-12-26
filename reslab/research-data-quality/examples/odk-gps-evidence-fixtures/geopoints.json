@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic ODK geopoint evidence.",
+  "cases": [
+    {
+      "name": "two_components",
+      "value": "0.3476 32.5825"
+    },
+    {
+      "name": "three_components",
+      "value": "0.3476 32.5825 1150"
+    },
+    {
+      "name": "four_components",
+      "value": "0.3476 32.5825 1150 4.5"
+    },
+    {
+      "name": "zero_accuracy",
+      "value": "0.3476 32.5825 1150 0"
+    },
+    {
+      "name": "negative_accuracy",
+      "value": "0.3476 32.5825 1150 -1"
+    },
+    {
+      "name": "malformed_numeric",
+      "value": "0.3476 32.5825 1150 4.5abc"
+    }
+  ]
+}
