@@ -17,3 +17,5 @@ in the documentation commit immediately following this entry.
 
 All commits must be attributable and signed where signing
 credentials are available.
+
+| ODK-03-A-R1 | c19f24a76b29cc367120dadb889b43b40b3836fd | henrymwaka | Research data quality foundation | Signed; local tests passed |
