@@ -18,3 +18,5 @@ Never mark planned work as implemented.
 | ODK-03-A-R2 | Executable schema, strict values, dictionary geopoints, allowed values, fingerprints and CSV protection | reslab/research-data-quality/ | Pending | 43/43 tests passed; reproducible installation checked |
 
 | ODK-03-B1-R1 | ODK GeoJSON adapter, geometry validation and GIS quality export | reslab/research-data-quality/ | Pending | 65/65 regression tests passed |
+
+| ODK-03-B2-R1 | Original GPS evidence parser and reconciliation engine | reslab/research-data-quality/ | Pending | 99/99 regression tests passed |

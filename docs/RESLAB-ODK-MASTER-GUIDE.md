@@ -371,3 +371,40 @@ The adapter does not modify upstream extraction SQL,
 backend source, submission records or production databases.
 
 Production integration remains pending.
+
+## 21. RESLAB-ODK-03-B2-R1 original GPS evidence engine
+
+B2-R1 introduces independent parsing and reconciliation of
+original ODK GPS evidence.
+
+Implementation modules:
+
+- reslab/research-data-quality/src/odk-geopoint.js
+- reslab/research-data-quality/src/odk-geo-sequence.js
+- reslab/research-data-quality/src/odk-accuracy.js
+- reslab/research-data-quality/src/gps-reconciliation.js
+
+Capabilities:
+- Strict two-, three- and four-component ODK geopoint parsing.
+- Latitude and longitude validation.
+- Separate altitude and accuracy preservation.
+- Zero accuracy preservation.
+- Repeatable geotrace and geoshape accuracy alignment.
+- Geoshape minimum point count and ring closure.
+- Missing and invalid accuracy classification.
+- Multi-source accuracy reconciliation.
+- Submission, field-path, revision and repeat-index identity matching.
+- Explicit conflict and unresolved identity reporting.
+
+Acceptance:
+99 regression tests passed.
+Zero failed.
+Zero skipped.
+
+XML extraction and live ODK source integration remain
+separate work packages.
+
+No upstream backend source, database migration or production
+submission was modified.
+
+Production admission remains HOLD.

@@ -93,3 +93,22 @@ Production integration remains pending.
 
 Accuracy recovery from original ODK submission evidence
 remains a separate integration requirement.
+
+## ODK-03-B2-R1 final acceptance
+
+- Strict ODK geopoint parser: PASS.
+- Two-, three- and four-component formats: PASS.
+- Zero accuracy preservation: PASS.
+- Invalid numeric token rejection: PASS.
+- Altitude and accuracy separation: PASS.
+- Geotrace accuracy alignment: PASS.
+- Geoshape accuracy alignment: PASS.
+- Geoshape closure and minimum points: PASS.
+- Missing and invalid accuracy classification: PASS.
+- Source identity matching: PASS.
+- Revision identity requirement: PASS.
+- Repeat observation identity: PASS.
+- Accuracy conflict detection: PASS.
+- Full regression suite: 99 PASS, 0 FAIL, 0 SKIP.
+
+XML extraction and database revision integration are pending B2-R2.
