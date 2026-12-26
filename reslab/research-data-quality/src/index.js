@@ -12,6 +12,7 @@ module.exports = {
   ...require('./geojson'),
   ...require('./geojson-validation'),
   ...require('./gps-reconciliation'),
+  ...require('./odk-xml-evidence'),
   ...require('./odk-accuracy'),
   ...require('./odk-geo-sequence'),
   ...require('./odk-geopoint')

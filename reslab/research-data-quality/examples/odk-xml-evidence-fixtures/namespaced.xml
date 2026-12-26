@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:soil_survey xmlns:x="urn:reslab:synthetic">
+  <x:visit_group>
+    <x:site_gps>0.3476 32.5825 1150 4.5</x:site_gps>
+  </x:visit_group>
+</x:soil_survey>

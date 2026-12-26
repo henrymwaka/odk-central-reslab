@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data id="soil_survey" version="1">
+  <meta>
+    <instanceID>uuid:SYNTHETIC-001</instanceID>
+  </meta>
+  <visit_group>
+    <site_name>Example research site</site_name>
+    <site_gps>0.3476 32.5825 1150 4.5</site_gps>
+  </visit_group>
+</data>

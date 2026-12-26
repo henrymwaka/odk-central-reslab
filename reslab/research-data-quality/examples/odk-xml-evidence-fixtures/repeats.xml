@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data id="soil_survey">
+  <observations>
+    <observation>
+      <site_gps>0.3476 32.5825 1150 4.5</site_gps>
+    </observation>
+    <observation>
+      <site_gps>0.3480 32.5830 1152 0</site_gps>
+    </observation>
+    <observation>
+      <site_gps>0.3490 32.5840 1154</site_gps>
+    </observation>
+  </observations>
+</data>

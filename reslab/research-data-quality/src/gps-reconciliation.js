@@ -18,6 +18,17 @@ function identityKey(identity) {
       return null;
   }
 
+  const repeatContext = identity.repeatContext ?? [];
+
+  if (!Array.isArray(repeatContext))
+    return null;
+
+  for (const item of repeatContext) {
+    if (!item || typeof item.path !== 'string' ||
+        !Number.isInteger(item.index) || item.index < 0)
+      return null;
+  }
+
   if (identity.repeatIndex !== undefined &&
       (!Number.isInteger(identity.repeatIndex) ||
        identity.repeatIndex < 0))
@@ -27,7 +38,8 @@ function identityKey(identity) {
     submissionId: identity.submissionId,
     fieldPath: identity.fieldPath,
     revisionId: identity.revisionId,
-    repeatIndex: identity.repeatIndex ?? null
+    repeatIndex: identity.repeatIndex ?? null,
+    repeatContext
   });
 }
 
