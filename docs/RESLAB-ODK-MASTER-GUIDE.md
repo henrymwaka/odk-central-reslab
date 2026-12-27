@@ -543,3 +543,47 @@ No upstream source modifications.
 No database modifications.
 No production deployment.
 Production admission remains HOLD.
+
+## 25. RESLAB-ODK-03-C1-A1 scientific quality analytics
+
+C1-A1 establishes the scientific GPS quality analytics layer.
+
+Implementation:
+- reslab/research-data-quality/src/scientific-quality.js
+- reslab/research-data-quality/src/scientific-quality-report.js
+- reslab/research-data-quality/test/scientific-quality.test.js
+- reslab/research-data-quality/examples/README-C1.md
+
+Capabilities:
+- GPS observation completeness.
+- Accuracy distributions, mean, median and 90th percentile.
+- Configurable accuracy classifications.
+- Separate valid, missing and invalid accuracy states.
+- Zero accuracy preservation.
+- Spatial duplicate-location screening.
+- Haversine distance calculations.
+- Median/MAD spatial outlier screening.
+- Configurable minimum outlier distance.
+- Reproducible scientific report fingerprints.
+
+Scientific interpretation safeguards:
+- Accuracy thresholds are configurable study policies.
+- Duplicate locations are review candidates, not automatic errors.
+- Spatial outliers are screening findings, not proof of error.
+- Insufficient sample sizes are explicitly identified.
+- Missing and invalid accuracy are never converted into zero.
+
+Qualification:
+160 regression tests passed.
+Zero failures.
+Zero skipped.
+Clean dependency installation verified.
+
+C1-A1 tests use synthetic observations.
+No live research quality score is claimed from the
+three B2-R4 pilot submissions.
+
+No upstream ODK changes.
+No database changes.
+No production deployment.
+Production admission remains HOLD.

@@ -29,3 +29,5 @@ credentials are available.
 | ODK-03-B2-R2 | 16c70777f5bf5658982b952fe01ab279decaeabd | henrymwaka | Original ODK XML evidence extraction | Signed; 115 tests and 3 real submissions passed |
 
 | ODK-03-B2-R3 | 79b4b89c6c678dd34be7849522639b2f03c695fd | henrymwaka | Cross-source GPS reconciliation | Signed; 141/141 tests passed |
+
+| ODK-03-C1-A1 | 8897c6a975e9b65dd0ca58ddd57f48f64fc000c5 | henrymwaka | Scientific GPS quality analytics | Signed; 160/160 tests passed |
