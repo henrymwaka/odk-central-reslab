@@ -500,3 +500,46 @@ No upstream backend modifications.
 No database modifications.
 No production deployment.
 Production admission remains HOLD.
+
+## 24. RESLAB-ODK-03-B2-R4 live integration qualification
+
+B2-R4 successfully completed three-source reconciliation
+against three eligible submissions from the live ResLab
+Field Data Collection Pilot.
+
+Live sources:
+1. Original ODK submission XML.
+2. Authenticated ODK Central OData.
+3. Native ODK Central Briefcase CSV ZIP.
+
+Verified:
+- Three original XML fingerprints.
+- Three authenticated OData records.
+- Three Briefcase records.
+- Three matching submission identities.
+- Three matching latitude values.
+- Three matching longitude values.
+- Three matching altitude values.
+- Three matching GPS accuracy values.
+
+Acceptance: 12/12 numeric field comparisons passed.
+
+Comparison tolerances:
+- Latitude: 0.000000001 degrees.
+- Longitude: 0.000000001 degrees.
+- Altitude: 0.000001 metres.
+- Accuracy: 0.000001 metres.
+
+No discrepancies were detected.
+
+The Briefcase and OData evidence artifacts are retained
+in the project's tmp/odk03-b2-r4 directory.
+Their SHA256 hashes are preserved in the acceptance receipt.
+
+No raw XML, passwords or session credentials are included
+in the committed documentation.
+
+No upstream source modifications.
+No database modifications.
+No production deployment.
+Production admission remains HOLD.

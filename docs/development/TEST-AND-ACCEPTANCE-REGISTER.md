@@ -146,3 +146,18 @@ XML extraction and database revision integration are pending B2-R2.
 
 Live OData/Briefcase cross-source reconciliation remains
 a separate integration qualification.
+
+## ODK-03-B2-R4 live integration acceptance
+
+- Authenticated OData retrieval: 3/3.
+- Native Briefcase export: 3/3.
+- Original XML fingerprint verification: 3/3.
+- Submission identity matching: 3/3.
+- Latitude consistency: 3/3.
+- Longitude consistency: 3/3.
+- Altitude consistency: 3/3.
+- Accuracy consistency: 3/3.
+- Total numeric comparisons: 12/12.
+- Discrepancies: 0.
+- Database modifications: NONE.
+- Production deployment: NOT PERFORMED.

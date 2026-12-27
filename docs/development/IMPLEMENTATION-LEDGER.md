@@ -24,3 +24,5 @@ Never mark planned work as implemented.
 | ODK-03-B2-R2 | Original ODK XML extraction, schema mapping, repeat identity and instance verification | reslab/research-data-quality/ | Pending | 115/115 tests; 3/3 eligible real submissions verified |
 
 | ODK-03-B2-R3 | OData, Briefcase and cross-source GPS reconciliation | reslab/research-data-quality/ | Pending | 141/141 tests passed |
+
+| ODK-03-B2-R4 | Live XML, OData and Briefcase GPS reconciliation | reslab/research-data-quality/ | Qualified | 3/3 submissions; 12/12 field comparisons passed |
