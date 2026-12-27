@@ -31,3 +31,5 @@ credentials are available.
 | ODK-03-B2-R3 | 79b4b89c6c678dd34be7849522639b2f03c695fd | henrymwaka | Cross-source GPS reconciliation | Signed; 141/141 tests passed |
 
 | ODK-03-C1-A1 | 8897c6a975e9b65dd0ca58ddd57f48f64fc000c5 | henrymwaka | Scientific GPS quality analytics | Signed; 160/160 tests passed |
+
+| ODK-03-C1-A2 | 1e3e120a188966118eb47901046021c344f6d1b2 | henrymwaka | Study-level quality indicators | Signed; 190/190 tests passed |

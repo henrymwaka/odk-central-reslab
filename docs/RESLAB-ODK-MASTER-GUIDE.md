@@ -587,3 +587,50 @@ No upstream ODK changes.
 No database changes.
 No production deployment.
 Production admission remains HOLD.
+
+## 26. RESLAB-ODK-03-C1-A2 study-level scientific quality
+
+C1-A2 introduces study-level research quality aggregation.
+
+Implementation:
+- reslab/research-data-quality/src/study-quality.js
+- reslab/research-data-quality/src/study-quality-report.js
+- reslab/research-data-quality/test/study-quality.test.js
+- reslab/research-data-quality/examples/README-C1-A2.md
+
+Capabilities:
+- Study-level submission aggregation.
+- Required-field completeness and validity indicators.
+- GPS observation coverage.
+- Enumerator-level collection summaries.
+- Explicit minimum sample-size warnings.
+- Form-level field quality assessment.
+- Daily, weekly and monthly temporal trends.
+- Sampling-plan coverage by stratum.
+- Duplicate submission revision detection and exclusion.
+- Strict calendar date validation.
+- Reproducible study report fingerprints.
+
+Scientific safeguards:
+- Missing and invalid field values use separate denominators.
+- Duplicate revisions do not inflate study aggregates.
+- Enumerator assessments are not automatic rankings.
+- Sampling targets do not establish representativeness.
+- Unconfigured sampling plans are explicitly identified.
+- Insufficient sample sizes are reported.
+- Scientific validity is not inferred from collection performance.
+
+Qualification:
+190 regression tests passed.
+Zero failures.
+Zero skipped.
+Seven public APIs verified.
+Clean installation independently repeated.
+
+C1-A2 tests use synthetic study observations.
+No live study-level research assessment is claimed.
+
+No upstream ODK modifications.
+No database modifications.
+No production deployment.
+Production admission remains HOLD.

@@ -179,3 +179,22 @@ a separate integration qualification.
 - Clean dependency installation: PASS.
 - Real research analytics claims: NOT MADE.
 - Production deployment: NOT PERFORMED.
+
+## ODK-03-C1-A2 acceptance
+
+- Study aggregation: PASS.
+- Completeness and validity denominators: PASS.
+- Duplicate revision exclusion: PASS.
+- Enumerator assessment: PASS.
+- Enumerator sample-size warnings: PASS.
+- Form-level assessment: PASS.
+- Daily, weekly and monthly temporal analysis: PASS.
+- Sampling-plan coverage: PASS.
+- Invalid sampling target rejection: PASS.
+- Strict calendar date validation: PASS.
+- Timezone-offset support: PASS.
+- Reproducible study report: PASS.
+- Full regression suite: 190 PASS, 0 FAIL, 0 SKIP.
+- Clean dependency installation: PASS.
+- Live study assessment: NOT CLAIMED.
+- Production deployment: NOT PERFORMED.

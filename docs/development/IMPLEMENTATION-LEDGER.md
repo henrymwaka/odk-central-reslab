@@ -28,3 +28,5 @@ Never mark planned work as implemented.
 | ODK-03-B2-R4 | Live XML, OData and Briefcase GPS reconciliation | reslab/research-data-quality/ | Qualified | 3/3 submissions; 12/12 field comparisons passed |
 
 | ODK-03-C1-A1 | Scientific GPS quality analytics and report generator | reslab/research-data-quality/ | Qualified | 160/160 regression tests passed |
+
+| ODK-03-C1-A2 | Study-level scientific quality indicators | reslab/research-data-quality/ | Qualified | 190/190 regression tests passed |
