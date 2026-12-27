@@ -31,3 +31,7 @@ Object.assign(module.exports, require('./gps-reconciliation-report'));
 Object.assign(module.exports, require('./scientific-quality'));
 
 Object.assign(module.exports, require('./scientific-quality-report'));
+
+Object.assign(module.exports, require('./study-quality'));
+
+Object.assign(module.exports, require('./study-quality-report'));
