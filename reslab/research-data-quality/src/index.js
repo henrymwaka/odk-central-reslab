@@ -27,3 +27,7 @@ Object.assign(module.exports, require('./gps-coordinate-reconciliation'));
 Object.assign(module.exports, require('./gps-cross-source-reconciliation'));
 
 Object.assign(module.exports, require('./gps-reconciliation-report'));
+
+Object.assign(module.exports, require('./scientific-quality'));
+
+Object.assign(module.exports, require('./scientific-quality-report'));
