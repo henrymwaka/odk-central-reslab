@@ -721,3 +721,131 @@ Production deployment: NOT PERFORMED.
 Production admission: HOLD.
 
 Recorded: 2026-12-28T12:05:24+00:00
+
+## 28. ODK03-C1-B1-A2 live scientific quality acceptance
+
+Registration: ODK03-C1-B1-A2-LIVE-PREVIEW-20261228
+
+Date: 2026-12-28
+
+Disposition: LIVE_PREVIEW_ACCEPTANCE_PASS_HOLD
+
+### Implementation
+
+Bounded authenticated read-only scientific assessment of
+current ODK OData submissions from one published Form.
+
+Existing scientific and study analytics engines are reused
+through the ResLab integration adapter.
+
+Capabilities:
+
+- Expected field completeness and observed-value validity.
+- GPS coverage and accuracy distribution.
+- Potential duplicate-location and spatial outlier screening.
+- Submitter and daily submission activity.
+- Machine-readable JSON assessment export.
+- Input and report reproducibility fingerprints.
+- Explicit loading, empty, error and unsupported-scope states.
+
+### Accepted qualification
+
+- Scientific adapter: 17/17 PASS.
+- Targeted browser regression: 8/8 PASS.
+- Application ESLint: PASS.
+- Vite frontend build: PASS.
+- Build inventory: 264 files.
+- Protected isolated preview activation: PASS.
+- Served dashboard asset integrity: PASS.
+- Cloudflare Access challenge: PASS.
+- Production container non-interference: PASS.
+- Live synthetic OData inventory: 5 submissions.
+- Dashboard visual acceptance: PASS.
+- JSON assessment export acceptance: PASS.
+
+### Live scientific results
+
+- Expected field observations: 10.
+- Valid observations: 8.
+- Missing observations: 2.
+- Invalid observed values: 0.
+- Expected field completeness: 80%.
+- Observed field validity: 100%.
+- GPS coverage: 80%.
+- Median GPS accuracy: 11.5 metres.
+- Potential duplicate pairs: 3.
+- Potential spatial outliers: 1.
+- Submitter ranking suppressed for insufficient sample size.
+- Sampling-plan assessment not configured.
+
+### Evidence and reproducibility
+
+Host: mail
+
+Checkpoint:
+
+`/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A2/A2-CHECKPOINT-20261228T132800Z`
+
+Checkpoint manifest SHA256:
+
+`c4ba06db40e8d5d747955cc3bbcd5c5894b90ed996b24c65b9068a08732d589c`
+
+Exported JSON file SHA256:
+
+`b5647b3c15f16f3e9b627b746ae1bf582127daeddf2acc7b945af615e1bc58d5`
+
+Embedded input fingerprint:
+
+`3996f8377d2477abf28dce83b1804ad5e3b3f702839d9ffd8f4c18cd55af018e`
+
+Embedded report fingerprint:
+
+`eb8dd8b51c939fd11277f152ff5d1a7de6aacf57226dfb74cfb765f92870fbc7`
+
+Frontend baseline:
+
+`5a7f8275cb3c6bc2b206d7bb43ab05050eed8bf3`
+
+Qualified preview image:
+
+`sha256:a2018f3a1e1153f13346f13cd0dae6c49db4863a8514d93cd710df287769b461`
+
+Preview endpoint:
+
+https://odk-preview.reslab.dev/projects/1/scientific-quality
+
+### Scientific and engineering limitations
+
+- Current OData snapshot, not immutable submission XML evidence.
+- Assessment bounded to 500 submissions from one published Form.
+- Repeat groups, encrypted records and conditional required-field
+  interpretation remain outside the qualified scope.
+- Type-level validity does not establish full XLSForm constraint
+  compliance or scientific protocol compliance.
+- Dashboard expected-field validity terminology requires clearer
+  denominator disclosure.
+- Study-level nonvalid GPS counts must be distinguished from
+  detailed missing-coordinate and invalid-geometry counts.
+- Duplicate and outlier indicators are screening flags,
+  not confirmed scientific anomalies.
+- Independent embedded fingerprint recomputation remains pending.
+- Complete frontend regression remains NOT QUALIFIED.
+- Signed frontend source publication remains PENDING.
+
+### Proposed successor
+
+RESLAB-ODK-03-C1-B1-A3:
+Scientific Mapping and Spatial Intelligence.
+
+Reuse existing ODK mapping architecture and accepted scientific
+analytics engines. A3 is not yet qualified or admitted.
+
+### Admission boundary
+
+The isolated A2 preview is accepted for the documented
+synthetic scientific assessment scope.
+
+No production deployment, frontend release-baseline promotion
+or parent submodule pointer update is authorized.
+
+Production admission: HOLD.
