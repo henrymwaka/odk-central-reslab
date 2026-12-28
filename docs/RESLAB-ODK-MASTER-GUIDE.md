@@ -634,3 +634,90 @@ No upstream ODK modifications.
 No database modifications.
 No production deployment.
 Production admission remains HOLD.
+
+## 27. RESLAB-ODK-03-PREVIEW-01 isolated preview environment
+
+Disposition: PREVIEW_ACCEPTED_PRODUCTION_HOLD
+
+### Deployment architecture
+
+- Host: mail.reslab.dev
+- Public preview: https://odk-preview.reslab.dev
+- Preview origin: 127.0.0.1:8031
+- Production origin: 127.0.0.1:8030
+- Docker Compose project: odk-preview
+- Independent database: PostgreSQL 18.7
+- Internal application network: 10.203.41.0/24
+- Preview nginx ingress network: 10.203.42.0/24
+- Cloudflare tunnel: reslab-tunnel
+- Restricted reviewer access: Cloudflare Access
+- Connector-side JWT validation: required
+- Production application containers: unchanged
+
+### Implementation identity
+
+- Parent baseline: 8d9b27c64873d84a22893375bcbdfb064139c2b8
+- Frontend baseline: 5a7f8275cb3c6bc2b206d7bb43ab05050eed8bf3
+- Preview image: odk-preview-frontend:c1-b1-a1-r3
+- Preview image ID: sha256:bfa0c197218943f78381a5e29a4f5e35615359d4919c03d2903073365a6a467d
+- Candidate source manifest SHA256: 8b22b55aa9cd95c5038ffaebf4607327078856bdf81fbdee521299f7b2dc3c11
+- Candidate build manifest SHA256: b1745f3425a86c685b7c38ac35219f1f6c09e88acd131b57ccdd71cea2aae8cc
+- Protected ingress configuration SHA256: 0f1439b98231511fbaf2f377a6cb30948e5021d0f5eb0a706d4a801fbc8eddb9
+- Preview acceptance receipt SHA256: 62565ede8919639d71e5141edef041c73d36d58bf06a196d1c5649589d53850c
+
+### Operational configuration
+
+Preview services use independently generated database
+credentials and application secrets. Production database
+volumes and credentials are not reused.
+
+The preview was assembled using pinned installed ODK
+base images and the checksum-qualified frontend build.
+Frontend file readability was corrected in the preview
+image without changing application asset content.
+
+The shared Cloudflare connector was transitioned using
+a temporary replica. Primary readiness was verified,
+production application containers were preserved, and
+the temporary replica was subsequently retired.
+
+Runtime credentials and protected configuration are
+maintained privately on the host.
+
+### Browser acceptance
+
+- Authorized demonstration project: ID 1
+- Scientific Quality dashboard: operator-attested visual acceptance
+- Data scope: synthetic demonstration data only
+- Live scientific quality analytics: not yet integrated
+- Production research data: not connected
+
+### Remaining production qualification
+
+The strict frontend regression gate is not satisfied.
+
+Latest full regression:
+- 3535 successful tests
+- 1 failed test
+- 10 skipped tests
+
+Remaining failure: SubmissionList pagination,
+should change the page size; 4000ms timeout.
+
+Frontend lint, targeted dashboard tests and frontend
+build passed. Prior intermittent upstream regression
+timeouts were observed.
+
+Preview acceptance does not constitute production
+release qualification. The candidate remains preserved
+and unpublished pending its strict acceptance gate.
+
+### Next implementation milestone
+
+RESLAB-ODK-03-C1-B1-A2: read-only live scientific quality
+analytics integration in the isolated preview.
+
+Production deployment: NOT PERFORMED.
+Production admission: HOLD.
+
+Recorded: 2026-12-28T12:05:24+00:00
