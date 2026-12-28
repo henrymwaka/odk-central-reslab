@@ -849,3 +849,92 @@ No production deployment, frontend release-baseline promotion
 or parent submodule pointer update is authorized.
 
 Production admission: HOLD.
+
+## 29. RESLAB-ODK-03-C1-B1-A3 Scientific Mapping and Spatial Intelligence
+
+Registration: ODK03-C1-B1-A3-SPATIAL-ACCEPTANCE
+
+Date: 2026-12-28
+
+Disposition: PREVIEW_BROWSER_ACCEPTANCE_PASS_HOLD
+
+### Implementation
+
+Integrated scientific spatial review into the existing ODK Central
+Scientific Quality dashboard using the existing OpenLayers dependency.
+
+Capabilities:
+
+- Local latitude/longitude map without third-party basemap requests.
+- GPS accuracy bands and uncertainty visualization.
+- Missing GPS identification.
+- Potential duplicate-location screening.
+- Potential spatial outlier screening.
+- Map-to-submission navigation.
+- Accuracy, duplicate and outlier filtering.
+- Explicit GeoJSON coordinate export.
+
+### Qualification
+
+- Offline contracts: 27/27 PASS.
+- Targeted browser tests: 8/8 PASS.
+- Frontend ESLint: PASS.
+- Frontend build: PASS.
+- A2 fingerprint preservation: PASS.
+- GeoJSON privacy and coordinate-order tests: PASS.
+- Protected A3 preview activation: PASS.
+- Cloudflare Access verification before and after activation: PASS.
+- Served JavaScript and CSS integrity: PASS.
+- Production container non-interference: PASS.
+- Operator browser visual acceptance: PASS.
+
+### Browser acceptance
+
+Operator visual acceptance confirms four mapped locations
+from five synthetic ODK submissions, with one missing GPS observation.
+
+Expected spatial indicators:
+
+- GPS coverage: 80%.
+- Median GPS accuracy: 11.5 metres.
+- Potential duplicate pairs: 3.
+- Potential spatial outliers: 1.
+- GeoJSON expected feature count: 4.
+
+Independent inspection of the downloaded GeoJSON artifact remains pending.
+
+### Signed source publication
+
+Frontend repository:
+https://github.com/henrymwaka/central-frontend-reslab
+
+Frontend branch:
+feature/reslab-odk03-a3-spatial-intelligence
+
+Frontend commit:
+5c5c02434bd163f33e0245deb83704536ed488f2
+
+Commit signature: VERIFIED.
+Remote publication: VERIFIED.
+
+### Remaining limitations
+
+- Duplicate and outlier flags are screening results, not confirmed errors.
+- Spatial representativeness is not established by GPS coverage alone.
+- Complete frontend regression remains NOT QUALIFIED.
+- Independent GeoJSON artifact inspection remains pending.
+- Production release admission remains held.
+
+### Successor
+
+RESLAB-ODK-03-C1-B1-A4:
+Study Configuration and Sampling Intelligence.
+
+A4 will introduce study definitions, sampling frames, strata,
+sample targets, protocol-specific requirements and configurable
+scientific compliance rules.
+
+A4 must reuse the accepted A2/A3 engines.
+
+Production deployment: NOT PERFORMED.
+Production admission: HOLD.
