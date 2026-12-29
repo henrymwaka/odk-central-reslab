@@ -961,3 +961,16 @@ Production admission: HOLD.
 - R6 evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R6-QUALIFICATION-20261229T003740Z`.
 - Integrated authorized preview exercise, preview database migration, signed frontend/backend source publication and complete regressions remain pending.
 - Production admission: **HOLD**. Production and existing A3 preview unchanged.
+
+## A4 integrated preview: live sampling acceptance
+
+- Preview-only service and nginx images qualified and activated; backup replayed in a networkless disposable PostgreSQL instance.
+- Backend image: `sha256:16b1b1f014b1c4484add07501987316f6235cf09395c461e5927d1cfd2acc86e`.
+- Frontend image: `sha256:dbb301b54ae329e2ec41c71874183c3b78651e2d48133db5b7011a76dfd58e78`.
+- Synthetic preview project: https://odk-preview.reslab.dev/projects/2/scientific-quality.
+- Nine synthetic current OData records: 4 planned target, 2 credited, 2 outstanding; seven mutually exclusive exclusions, including two duplicates.
+- Required rule validity: 13/15 (86.7%); one unknown applicability, two not applicable. Independent actor approval and self-approval rejection verified.
+- Browser report export exact comparison against independently recomputed live assessment: PASS. Report SHA-256: `5b35069c280b5843dbb47fff786b5e8270146a9ba26f3679a6ac8aa193339e35`.
+- Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-INTEGRATED-PREVIEW-20261229T084125Z`; acceptance manifest SHA-256: `2d5af7232d57b4e8f159c6dbcbf2e22e52642911c7198d2138e761a3dd15ef59`.
+- A3 rollback images and preview database backup preserved. No destructive downgrade.
+- Complete frontend/backend regressions and signed source publication remain outstanding. Production admission: **HOLD**.
