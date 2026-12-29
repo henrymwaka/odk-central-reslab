@@ -950,3 +950,14 @@ Production admission: HOLD.
 - Acceptance evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/backend-evidence/A4-R4-FINAL-R5-20261229T001450Z`.
 - Acceptance manifest SHA-256: `27c8bdb8b7dfb99bf4b3916ac3aaa55f83f26863a3ca98dda4cd8c5a1f11559e`.
 - Production admission: **HOLD**. No deployment performed.
+
+## A4-R5 and A4-R6: study workbench and live sampling compliance
+
+- R5: 4 offline contract tests, 6 browser tests, application lint and Vite build PASS.
+- R6: latest approved protocol hash revalidated, explicit Form/version/unit/stratum binding, exclusive planned-unit credit, rule applicability counters, bounded full current OData snapshot and JSON report fingerprints.
+- R6: 10 offline tests and 2 targeted browser rejection-path tests PASS; application lint and build PASS.
+- R5 manifest SHA-256: `af219aa2e91a6692d02bd294e620e5398f7e630ae4d2578d305dd4d6c296a926`.
+- R6 manifest SHA-256: `44773a3b04c77c001eac43524abaa64a2ffb2d1914ff764757106ebb67824fd9`.
+- R6 evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R6-QUALIFICATION-20261229T003740Z`.
+- Integrated authorized preview exercise, preview database migration, signed frontend/backend source publication and complete regressions remain pending.
+- Production admission: **HOLD**. Production and existing A3 preview unchanged.
