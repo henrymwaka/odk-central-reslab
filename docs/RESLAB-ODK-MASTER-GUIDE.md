@@ -938,3 +938,15 @@ A4 must reuse the accepted A2/A3 engines.
 
 Production deployment: NOT PERFORMED.
 Production admission: HOLD.
+
+## A4-R3-R1 and A4-R4: study registry backend qualification
+
+- Backend baseline: e8e79703763fb06713b939f74fe010f51b39255f.
+- R3 installed-source tests: 8/8 PASS; disposable PostgreSQL schema and destructive downgrade protection: PASS.
+- R4 upstream migration chain and authenticated HTTP tests: 10/10 PASS.
+- Qualified project-scoped immutable protocol history, independent review, audit attribution and concurrent version protection.
+- Initial service comparison raised a discrepancy; cause not established. Final inventory and current inventory matched the baseline exactly. Disposable database removed.
+- Complete upstream regression, data retention/project purge lifecycle, sampling semantics, frontend integration and signed source publication remain pending.
+- Acceptance evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/backend-evidence/A4-R4-FINAL-R5-20261229T001450Z`.
+- Acceptance manifest SHA-256: `27c8bdb8b7dfb99bf4b3916ac3aaa55f83f26863a3ca98dda4cd8c5a1f11559e`.
+- Production admission: **HOLD**. No deployment performed.
