@@ -974,3 +974,14 @@ Production admission: HOLD.
 - Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-INTEGRATED-PREVIEW-20261229T084125Z`; acceptance manifest SHA-256: `2d5af7232d57b4e8f159c6dbcbf2e22e52642911c7198d2138e761a3dd15ef59`.
 - A3 rollback images and preview database backup preserved. No destructive downgrade.
 - Complete frontend/backend regressions and signed source publication remain outstanding. Production admission: **HOLD**.
+
+## A4-R7-R1 and R7-R2: programme assessment backend qualification
+
+- R7-R1 independent programme intelligence engine: 17 tests passed (retained accepted evidence; not rerun).
+- R7-R2: 10 new HTTP tests passed using the pinned Central backend and isolated, socket-only disposable PostgreSQL.
+- The project-scoped endpoint accepts only study/protocol identifiers, obtains latest independently approved protocols and current published-form OData internally, and validates scope, fingerprint and source stability.
+- Authorization follows project management and form/submission read permission checks. Actor-linked audit records contain aggregate/report fingerprints, not submission data.
+- Programme totals use separate study/form assessments, weighted applicable required-rule counts and non-compensating stratum deficits. Shared forms are rejected. No unique cross-study participant count or geographic comparison is inferred.
+- Current data is optimistically rechecked, not a durable historical or transaction-wide snapshot. Limits: ten studies, 500 submissions per form and 8 MiB per serialized OData response.
+- Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R7/evidence/R7-R2-QUALIFICATION-20261229T173117Z-liLgvI`; qualification manifest SHA-256: `aa6ac9a5a6cc375e75c88b0048b5a4b19c2b4c54f962daf5fdf0caed9ebb5df4`.
+- A4 integrated preview and production service inventories preserved. Programme workbench, expanded regression, signed frontend/backend source publication and R7 preview activation remain pending. Production admission: **HOLD**.
