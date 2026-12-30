@@ -1001,3 +1001,11 @@ Production admission: HOLD.
 - R7-R4 exports contain aggregate geographic summaries only, not individual coordinates or submission identifiers. Geographic reads are separate current OData snapshots and may differ from the programme assessment snapshot.
 - Targeted utility tests: 19 PASS. Targeted browser tests: 2 PASS. Frontend ESLint and production bundle build: PASS. No backend source, database, preview or production service changed.
 - Live geographic OData acceptance with real approved studies, complete regression, preview deployment and release readiness remain pending. Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R7/evidence/R7-R4-QUALIFICATION-UTRfHNgT`; qualification manifest SHA-256: `de8dfaca87b9850e2cead27b46be00202dd61b06014de7c5e9405eefd100df54`. Production admission: **HOLD**.
+
+## A4-R7-R5: scientific reporting and reproducibility
+
+- Added a project-scoped scientific report with programme and per-study sampling, rule checks, strata, descriptive comparisons and source provenance; server content hash checked before export.
+- Portable JSON includes only aggregate geographic coverage counts, not coordinates, centroid bounds, distances or individual submission identifiers. Geographic reads are separately timed and are not the programme sampling snapshot.
+- A canonical SHA-256 binds report contents and local verification recomputes the derived summary. Fingerprints do not establish authenticity or reproduce raw submissions. Standalone escaped HTML provides a print-ready rendering of the same verified report.
+- R7-R5 targeted unit tests: 18 PASS; targeted browser tests: 4 PASS; full frontend lint and production bundle build: PASS. Accepted predecessor tests retained without replay. No backend or deployment changes.
+- Integrated protected preview, live multi-study geographic reporting, browser export acceptance, complete regression and signed source publication remain pending. Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R7/evidence/R7-R5-QUALIFICATION-t2HV8NnT`; qualification manifest SHA-256: `83fb199b83ef68b421f5dc479b31d2bca8a389aa08f94820f37f6425a883dbe2`. Production admission: **HOLD**.
