@@ -985,3 +985,11 @@ Production admission: HOLD.
 - Current data is optimistically rechecked, not a durable historical or transaction-wide snapshot. Limits: ten studies, 500 submissions per form and 8 MiB per serialized OData response.
 - Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R7/evidence/R7-R2-QUALIFICATION-20261229T173117Z-liLgvI`; qualification manifest SHA-256: `aa6ac9a5a6cc375e75c88b0048b5a4b19c2b4c54f962daf5fdf0caed9ebb5df4`.
 - A4 integrated preview and production service inventories preserved. Programme workbench, expanded regression, signed frontend/backend source publication and R7 preview activation remain pending. Production admission: **HOLD**.
+
+## A4-R7-R3: programme intelligence workbench qualification
+
+- Programme workbench integrated into the existing Scientific Quality view; authenticated server-derived programme reports with latest approval rechecks, selection-bound response validation and explicit unavailable geography/comparability.
+- Installed utility tests: 17 PASS. New targeted browser tests: 5 PASS (registry, approval eligibility, supersession and failure paths). Frontend ESLint and production bundle build: PASS.
+- Accepted A4 and R7-R1/R2 suites were not rerun. Preview and production container inventories remained unchanged during qualification.
+- Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R7/evidence/R7-R3-QUALIFICATION-hBTiezgH`; qualification manifest SHA-256: `c7bb56b4c8492f8912735f8011ffd6c84e78dd8eb3f070cbabd19f0ccc4b1001`.
+- Live browser endpoint integration, expanded comparison, full regression and signed frontend/backend source publication remain pending. Production admission: **HOLD**.
