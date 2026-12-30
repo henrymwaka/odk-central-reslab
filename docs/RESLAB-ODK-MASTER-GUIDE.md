@@ -993,3 +993,11 @@ Production admission: HOLD.
 - Accepted A4 and R7-R1/R2 suites were not rerun. Preview and production container inventories remained unchanged during qualification.
 - Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R7/evidence/R7-R3-QUALIFICATION-hBTiezgH`; qualification manifest SHA-256: `c7bb56b4c8492f8912735f8011ffd6c84e78dd8eb3f070cbabd19f0ccc4b1001`.
 - Live browser endpoint integration, expanded comparison, full regression and signed frontend/backend source publication remain pending. Production admission: **HOLD**.
+
+## A4-R7-R4: comparative scientific analytics and geographic intelligence
+
+- Added pairwise descriptive comparisons of study sampling completion, credited submissions, exclusions, completeness and stratum identifiers. Aligned stratum identifiers are not evidence of equivalent sampling frames or scientific methods; no pooling or significance claims are made.
+- Added approved-protocol geopoint reads through existing project-scoped ODK APIs. Geographic summaries include coverage, aggregate spherical centroid, circular longitude bounds, median accuracy and spatial spread. Centroids and bounds are suppressed below five valid locations.
+- R7-R4 exports contain aggregate geographic summaries only, not individual coordinates or submission identifiers. Geographic reads are separate current OData snapshots and may differ from the programme assessment snapshot.
+- Targeted utility tests: 19 PASS. Targeted browser tests: 2 PASS. Frontend ESLint and production bundle build: PASS. No backend source, database, preview or production service changed.
+- Live geographic OData acceptance with real approved studies, complete regression, preview deployment and release readiness remain pending. Evidence: `/home/shaykins/Projects/odk-central/tmp/ODK03-C1-B1-A4/A4-R7/evidence/R7-R4-QUALIFICATION-UTRfHNgT`; qualification manifest SHA-256: `de8dfaca87b9850e2cead27b46be00202dd61b06014de7c5e9405eefd100df54`. Production admission: **HOLD**.
